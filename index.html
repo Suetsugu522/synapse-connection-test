@@ -1,27 +1,15 @@
 <!doctype html>
 <html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://three-phase-ac-lab.smoothstar65.chatgpt.site; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>SYNAPSE | 外部接続テスト</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://three-phase-ac-lab.smoothstar65.chatgpt.site; img-src data: blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SYNAPSE | デジタル学習プラットフォーム</title>
 <style>
-*{box-sizing:border-box} :root{color-scheme:light;--navy:#193654;--black:#121418;--line:#d6dfe8;--bg:#f3f6f9;--muted:#536475;--ok:#17653a;--fail:#a52929}
-body{margin:0;background:var(--bg);color:var(--black);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:white;border-bottom:1px solid var(--line)}.brand{max-width:980px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:12px}
-.brand svg{width:56px;height:auto;flex-shrink:0}.brand-name{font-size:21px;font-weight:850;letter-spacing:.14em;color:var(--navy);line-height:1.3}.subtitle{font-size:12px;color:var(--muted)}
-main{max-width:980px;margin:0 auto;padding:24px 22px 48px}h1{font-size:25px;margin:0 0 6px;color:var(--navy)}h2{font-size:17px;color:var(--navy);margin:0 0 12px}p{margin:0 0 14px}.muted{color:var(--muted);font-size:13px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}.meta{display:grid;grid-template-columns:8em 1fr;gap:6px 12px;font-size:13px;margin:0}.meta dt{color:var(--muted)}.meta dd{margin:0;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-button{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:7px;background:white;color:var(--navy);padding:10px 16px;cursor:pointer;min-height:44px}
-button.primary{background:var(--navy);color:white;border-color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,textarea:focus-visible{outline:3px solid #6389b2;outline-offset:3px}
-.step{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}.step:last-child{border-bottom:0;padding-bottom:0}.step strong{font-size:15px;color:var(--navy)}.detail{color:var(--muted);font-size:13px;grid-column:1/-1;overflow-wrap:anywhere}.state{font-size:12px;font-weight:700;border-radius:5px;padding:4px 9px;border:1px solid var(--line);white-space:nowrap;background:#f4f6f8;color:var(--muted)}.state.ok{color:var(--ok);background:#eaf6ef;border-color:#c4e1cc}.state.fail{color:var(--fail);background:#fff0ee;border-color:#efd0ca}.state.running{color:var(--navy);background:#eaf1f8}
-.notice{padding:12px;border-left:3px solid var(--navy);background:#edf3f9;border-radius:4px;margin-top:12px;font-size:13px}.error{color:var(--fail);background:#fff4f1;border-left-color:var(--fail)}#result,#error{overflow-wrap:anywhere;white-space:pre-wrap}textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:6px;font:13px/1.5 monospace;padding:9px;margin-top:10px;resize:vertical}[hidden]{display:none!important}
-@media(max-width:500px){main{padding:17px 12px 32px}.brand{padding:12px}.panel{padding:15px}.meta{grid-template-columns:1fr;gap:2px}.meta dd{margin-bottom:6px}h1{font-size:22px}.actions{display:grid;grid-template-columns:1fr 1fr}.primary{grid-column:1/-1}}
-</style>
-</head>
-<body>
-<header><div class="brand">
+:root{font:16px/1.6 system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;color:#121418;background:#eff4f8;--navy:#193654;--line:#dae4ed;--muted:#526478;--green:#15724b;--red:#a82929}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{background:white;border-bottom:1px solid var(--line)}header>div{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px}.brand svg{width:clamp(46px,6vw,70px);height:auto}.word{letter-spacing:.1em;font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.2}.subtitle{font-size:13px;color:var(--navy);font-weight:650}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.connection{font-size:14px;font-weight:650;color:var(--muted)}.connection.ok{color:var(--green)}.connection.fail{color:var(--red)}
+main{max-width:1080px;margin:auto;padding:32px 22px 45px}h1{font-size:clamp(24px,4vw,32px);margin:0 0 5px;color:var(--navy)}p{margin:6px 0}.muted{font-size:14px;color:var(--muted)}.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:24px 0}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px;min-width:0}.card h2{font-size:20px;margin:0;color:var(--navy);overflow-wrap:anywhere}.tag{justify-self:start;font-size:13px;color:var(--green);background:#e5f3eb;padding:4px 10px;border-radius:5px;font-weight:650}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}label{display:grid;gap:4px;font-weight:650;font-size:14px}input,button,textarea{font:inherit;min-height:44px;padding:9px 12px;border:1px solid #bccbd9;border-radius:8px;background:white;color:var(--navy)}input,textarea{width:100%}button{cursor:pointer;font-weight:700}button.primary{background:var(--navy);color:white;border-color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid #6c96c2;outline-offset:2px}.notice{padding:12px;background:#edf3f9;border-left:3px solid var(--navy);border-radius:5px;overflow-wrap:anywhere}.error{color:var(--red);background:#fff1ef;border-color:var(--red)}.success{color:var(--green);background:#eaf6ee;border-color:var(--green)}.empty{padding:30px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#lessonView{max-width:1500px;margin:auto;padding:12px}#lessonTitle{font-size:20px}iframe{width:100%;height:75vh;min-height:450px;background:white;border:1px solid var(--line);border-radius:8px;display:block}#timer{font-weight:750;color:var(--navy);white-space:nowrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;background:#f0f5f9;padding:10px}textarea{min-height:100px}#fallback{margin-top:12px}.fullscreen{height:100dvh;overflow:hidden;display:flex;flex-direction:column}.fullscreen>header{flex:none}.fullscreen #lessonView{width:100%;max-width:none;flex:1;min-height:0;display:flex;flex-direction:column;padding:0}.fullscreen #lessonView iframe{flex:1;height:auto;min-height:0;border:0;border-radius:0}.fullscreen #fallback{display:none!important}.fullscreen #lessonTitle{display:none}.fullscreen #lessonStatus{flex:none;margin:0}.quizEnd{color:var(--red)}
+@media(max-width:600px){header>div{padding:10px 12px}main{padding:20px 12px 30px}.card{padding:16px}.row{gap:8px}iframe{height:70vh;min-height:400px}.subtitle{font-size:11px}}
+</style></head><body>
+<header><div><div class="brand">
 <svg xmlns="http://www.w3.org/2000/svg"
      viewBox="0 0 200 160"
      role="img"
@@ -59,94 +47,85 @@ button.primary{background:var(--navy);color:white;border-color:var(--navy)}butto
   </g>
 
 </svg>
-<div><div class="brand-name">SYNAPSE</div><div class="subtitle">デジタル学習プラットフォーム</div></div></div></header>
-<main>
-<h1>外部フロントエンド接続テスト</h1>
-<p class="muted">GitHub Pages から SYNAPSE への通信と、専用領域への固定ダミーデータ保存を確認します。生徒情報は送信しません。</p>
-<section class="panel" aria-labelledby="config-title">
-<h2 id="config-title">接続先</h2>
-<dl class="meta"><dt>現在のオリジン</dt><dd id="origin">確認中</dd><dt>接続先</dt><dd id="destination">https://three-phase-ac-lab.smoothstar65.chatgpt.site</dd><dt>テストデータ</dt><dd>synapse-connection-test / 12345（固定）</dd><dt>実行日時</dt><dd id="started">未実行</dd></dl>
-<div id="originWarning" class="notice error" hidden>HTTPS の GitHub Pages で開いてください。ファイルを直接開いた状態では接続テストは実行できません。</div>
-<div class="actions"><button id="start" class="primary" type="button">接続テスト開始</button><button id="copy" type="button">結果をコピー</button><button id="reset" type="button">結果を初期化</button></div>
-</section>
-<section class="panel" aria-labelledby="status-title">
-<h2 id="status-title">テスト結果</h2>
-<div id="steps" aria-live="polite">
-<div class="step"><strong>サーバー接続</strong><span id="s0" class="state">未実行</span><span id="d0" class="detail">ネットワーク応答の受信を確認します。</span></div>
-<div class="step"><strong>API応答</strong><span id="s1" class="state">未実行</span><span id="d1" class="detail">SYNAPSEの接続テスト用応答を検証します。</span></div>
-<div class="step"><strong>ダミーデータ送信</strong><span id="s2" class="state">未実行</span><span id="d2" class="detail">専用トークンを取得して固定データを送信します。</span></div>
-<div class="step"><strong>データベース保存</strong><span id="s3" class="state">未実行</span><span id="d3" class="detail">保存の受付番号と時刻を確認します。</span></div>
-<div class="step"><strong>保存結果の確認</strong><span id="s4" class="state">未実行</span><span id="d4" class="detail">サーバーから保存済み固定データを照合します。</span></div>
-</div>
-<div class="notice" id="result" role="status">開始ボタンを押してください。</div>
-<div class="notice error" id="error" role="alert" hidden></div>
-<textarea id="copyText" aria-label="コピー用テスト結果" readonly hidden></textarea><p class="muted" id="copyMessage" role="status"></p>
-</section>
-<p class="muted">学校の通信制限により接続できない場合は、管理者に確認してください。通信の回避・迂回は行いません。初期化は画面だけをリセットします。</p>
+<div><div class="word">SYNAPSE</div><div class="subtitle">デジタル学習プラットフォーム</div></div></div><div class="controls"><span id="connection" class="connection" role="status">接続確認中</span><span id="timer" hidden role="status"></span><button id="back" type="button" hidden>ポータルに戻る</button></div></div></header>
+<main id="portal"><div class="row" style="justify-content:space-between"><div><h1>現在公開中の授業</h1><p class="muted">先生から指示された授業を選択してください。</p></div><button id="reload" type="button">更新</button></div><p id="portalStatus" class="notice" role="status" hidden></p><div id="list" class="list" aria-live="polite"><p>授業を読み込んでいます…</p></div><p class="muted">ChatGPTアカウントは不要です。出席番号は半角英数字を入力してください。</p></main>
+<main id="lessonView" hidden><div class="row"><h1 id="lessonTitle"></h1><span class="muted" id="studentNumber"></span></div><p id="lessonStatus" class="notice" role="status">教材を取得しています…</p><iframe id="frame" title="授業教材" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer" hidden></iframe>
+<section id="fallback" class="card" hidden><h2>実験結果・レポートの提出</h2><p class="muted">教材から結果を受け取った場合はこちらから提出できます。氏名などは記載しないでください。</p><label>考察・レポート<textarea id="report" maxlength="20000"></textarea></label><details><summary>受信データ</summary><pre id="data">受信したデータはありません。</pre></details><button id="submit" class="primary" type="button">提出する</button><p id="submitStatus" role="status"></p></section>
 </main>
 <script>
 'use strict';
-const BASE='https://three-phase-ac-lab.smoothstar65.chatgpt.site',ROOT=BASE+'/api/external-test/';
-const KIND='synapse-connection-test',VALUE=12345;
-const $=id=>document.getElementById(id),names=['サーバー接続','API応答','ダミーデータ送信','データベース保存','保存結果の確認'];
-const defaults=names.map((_,i)=>$('d'+i).textContent);
-const labels={idle:'未実行',running:'実行中',ok:'成功',fail:'失敗'};
-const allowed=location.protocol==='https:'&&/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?\.github\.io$/.test(location.hostname)&&!location.port;
-let states=[],controller=null,generation=0;
-$('origin').textContent=location.origin;$('originWarning').hidden=allowed;
-function set(i,state,detail){states[i]={state,detail};$('s'+i).className='state '+(state==='idle'?'':state);$('s'+i).textContent=labels[state];$('d'+i).textContent=detail;}
-function reset(){generation++;controller?.abort();controller=null;names.forEach((_,i)=>set(i,'idle',defaults[i]));$('started').textContent='未実行';$('result').textContent='開始ボタンを押してください。';$('error').textContent='';$('error').hidden=true;$('copyText').hidden=true;$('copyText').value='';$('copyMessage').textContent='';$('start').disabled=!allowed;}
-function ensure(g){if(g!==generation)throw new Error('cancelled');}
-const isUuid=v=>typeof v==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(v);
-const isTime=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
-function httpReason(status){return ({400:'要求形式が不正です。',403:'外部接続が無効、またはオリジンが未許可です。',404:'APIまたは確認対象がありません。',405:'HTTPメソッドが不正です。',409:'テスト用トークンが期限切れ、使用済み、または無効です。',413:'送信サイズ上限を超えました。',415:'JSON形式が必要です。',429:'接続回数または保存件数の上限に達しました。時間をおいてください。',500:'サーバー処理が失敗しました。',503:'サービスを利用できません。'})[status]||'正常なテスト応答を受信できませんでした。';}
-async function call(route,data,g,onResponse){
- ensure(g);const parent=controller.signal,sub=new AbortController();
- const abort=()=>sub.abort();parent.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,12000);
- try{
-  const opt={method:data===undefined?'GET':'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',signal:sub.signal};
-  if(data!==undefined){opt.headers={'Content-Type':'application/json'};opt.body=JSON.stringify(data);}
-  const r=await fetch(ROOT+route,opt);ensure(g);if(onResponse)onResponse(r);
-  if(!r.ok)throw new Error('HTTP '+r.status+'：'+httpReason(r.status));
-  const expected=route==='start'||route==='save'?201:200;
-  if(r.status!==expected||!(r.headers.get('Content-Type')||'').toLowerCase().includes('application/json'))throw new Error('想定したJSON応答ではありません。');
-  const result=await r.json();ensure(g);
-  if(!result||typeof result!=='object'||result.ok!==true)throw new Error('API応答の形式が正しくありません。');
-  return result;
- }catch(e){
-  ensure(g);
-  if(e.name==='AbortError')throw new Error('12秒以内に応答がありませんでした。通信状況を確認してください。');
-  if(e instanceof TypeError)throw new Error('ブラウザが応答を取得できませんでした。Webフィルタリング、CORS未許可、ネットワーク障害などが考えられます（この画面だけでは原因を断定できません）。');
-  if(e.name==='SyntaxError')throw new Error('JSONの解析に失敗しました。');
-  throw e;
- }finally{clearTimeout(timer);parent.removeEventListener('abort',abort);}
+const BASE="https://three-phase-ac-lab.smoothstar65.chatgpt.site",ROOT=BASE+"/api/external/v1/";
+const $=id=>document.getElementById(id),enc=new TextEncoder(),isUuid=v=>typeof v==="string"&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v),validNumber=v=>typeof v==="string"&&/^[A-Za-z0-9]{1,32}$/.test(v);
+const ISOLATION='<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src \'none\'; frame-src \'none\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'">';
+const canRun=location.protocol==="https:"&&/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?\.github\.io$/.test(location.hostname)&&!location.port;
+const key="synapse:active:v1";let current=null,ready=false,busy=false,loading=false,result=null,pending=null,uncertain=null,clock=null,generation=0,finished=false;
+const create=(tag,text="",cls="")=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+function connection(text,kind=""){$("connection").textContent=text;$("connection").className="connection "+kind;}
+function notice(id,text,kind=""){$(id).textContent=text;$(id).hidden=!text;$(id).className="notice "+kind;}
+function save(){try{if(current)sessionStorage.setItem(key,JSON.stringify(current));else sessionStorage.removeItem(key)}catch{}}
+function read(){try{const d=JSON.parse(sessionStorage.getItem(key)||"null");return d&&isUuid(d.token)&&isUuid(d.lesson?.id)&&validNumber(d.number)?d:null}catch{return null}}
+function clear(){try{sessionStorage.removeItem(key)}catch{}}
+class RequestError extends Error{constructor(message,status=0){super(message);this.status=status}}
+async function api(route,data,token,quizToken){
+ if(!canRun)throw new RequestError("HTTPSのGitHub Pagesで開いてください。");
+ const ac=new AbortController(),timeout=setTimeout(()=>ac.abort(),15000);
+ try{const headers={};if(data!==undefined)headers["Content-Type"]="application/json";if(token)headers["X-Participation"]=token;if(quizToken)headers["X-Quiz-Attempt"]=quizToken;
+  const r=await fetch(ROOT+route,{method:data===undefined?"GET":"POST",headers,...(data!==undefined?{body:JSON.stringify(data)}:{}),mode:"cors",credentials:"omit",cache:"no-store",redirect:"error",signal:ac.signal});
+  if(!r.headers.get("content-type")?.toLowerCase().includes("application/json"))throw new RequestError("SYNAPSEから想定した応答を取得できませんでした。",r.status);
+  const d=await r.json();if(!r.ok)throw new RequestError(typeof d.error==="string"?d.error.slice(0,220):"通信に失敗しました。",r.status);connection("接続正常","ok");return d;
+ }catch(e){if(e instanceof RequestError)throw e;connection("通信エラー","fail");throw new RequestError(e.name==="AbortError"?"応答時間を超過しました。再試行してください。":"SYNAPSEに接続できません。通信許可・接続元の設定・ネットワーク状況を先生に確認してください。")}finally{clearTimeout(timeout)}
 }
-async function run(){
- if(!allowed||controller)return;
- reset();const g=generation;controller=new AbortController();$('start').disabled=true;$('started').textContent=new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST';$('result').textContent='テスト実行中…';let step=0;
- try{
-  set(0,'running','SYNAPSEに接続しています。');
-  const ping=await call('ping',undefined,g,r=>{set(0,'ok','HTTP応答を受信しました（'+r.status+'）。');step=1;set(1,'running','応答内容を検証しています。');});
-  if(ping.service!=='SYNAPSE'||ping.protocol!=='external-test-v1'||!isTime(ping.server_time))throw new Error('SYNAPSE接続テストの応答と一致しません。');
-  set(1,'ok','SYNAPSE / external-test-v1 の応答を確認。');
-  step=2;set(2,'running','テスト用トークン取得・データ送信中。');
-  const session=await call('start',{kind:KIND},g);
-  if(!isUuid(session.token)||!isTime(session.expires_at))throw new Error('テスト用トークンの応答を検証できません。');
-  const saved=await call('save',{token:session.token,kind:KIND,value:VALUE},g);
-  set(2,'ok','固定ダミーデータの送信を受け付けました。');
-  step=3;set(3,'running','保存受付を確認しています。');
-  if(!isUuid(saved.receipt)||!isTime(saved.saved_at)||!isTime(saved.expires_at))throw new Error('保存受付の応答を検証できません。');
-  set(3,'ok','保存受付：'+saved.receipt+'（'+saved.saved_at+'）');
-  step=4;set(4,'running','専用データベースの保存結果を照合しています。');
-  const verified=await call('verify',{token:session.token,receipt:saved.receipt},g);
-  if(verified.verified!==true||verified.receipt!==saved.receipt||verified.kind!==KIND||verified.value!==VALUE||verified.saved_at!==saved.saved_at||!isTime(verified.expires_at))throw new Error('保存済みデータが送信内容と一致しません。');
-  set(4,'ok','保存内容が一致しました。');$('result').textContent='すべての接続テストに成功しました。';
- }catch(e){if(g!==generation)return;set(step,'fail','この段階で停止しました。');$('result').textContent='テストは完了していません。';$('error').textContent=e.message+'\n未実行の項目は確認できていません。';$('error').hidden=false;}
- finally{if(g===generation){controller=null;$('start').disabled=false;}}
+function displayLessons(lessons){const list=$("list");list.replaceChildren();if(!lessons.length){list.append(create("div","現在公開中の授業はありません。先生の案内をお待ちください。","empty"));return}
+ for(const l of lessons){if(!isUuid(l.id))continue;const card=create("article","","card"),tag=create("span",l.quiz_mode?"小テスト":"公開中","tag"),title=create("h2",l.title),meta=create("p",[l.subject,l.chapter,l.material_title].filter(Boolean).join("・"),"muted"),form=create("form","","card-form");
+  form.style.display="grid";form.style.gap="10px";const label=create("label","出席番号（半角英数字）"),number=create("input");number.required=true;number.pattern="[A-Za-z0-9]{1,32}";number.maxLength=32;number.autocomplete="off";number.placeholder="例：R801、3701";label.append(number);form.append(label);
+  const restricted=l.participation_mode!=="number",code=create("input");if(restricted){const cl=create("label",l.participation_mode==="shared"?"授業共通コード":"個別参加コード");code.required=true;code.maxLength=20;code.autocomplete="off";cl.append(code);form.append(cl)}
+  if(l.quiz_mode)form.append(create("p",(l.quiz_minutes?l.quiz_minutes+"分":"制限時間なし")+"｜最大"+l.quiz_attempt_limit+"回。開始すると受験回数に含まれます。","muted"));
+  const button=create("button",l.quiz_mode?"受験を開始する":"授業に参加する","primary"),message=create("p","","muted");button.type="submit";form.append(button,message);
+  form.onsubmit=async e=>{e.preventDefault();if(loading||!form.reportValidity())return;if(l.quiz_mode&&!confirm("小テストを開始しますか？ 開始すると受験回数に含まれます。"))return;loading=true;button.disabled=true;message.textContent="参加情報を確認中…";try{
+    const d=await api("join",{lesson_id:l.id,number:number.value,config_revision:l.config_revision,code:restricted?code.value.trim():""});
+    if(!isUuid(d.token)||d.number!==number.value||d.lesson?.id!==l.id)throw new RequestError("参加情報を確認できません。");
+    code.value="";current={token:d.token,number:d.number,lesson:d.lesson,attempt:null};save();await launch();
+   }catch(err){message.textContent=err.message;if(current){clear();current=null;resetView();notice("portalStatus",err.message,"error")}}finally{loading=false;button.disabled=false}};
+  card.append(tag,title,meta,form);list.append(card);
+ }}
+async function loadPortal(){if(loading||current)return;loading=true;$("reload").disabled=true;try{notice("portalStatus","");const status=await api("status");if(status.protocol!=="synapse-external-v1")throw new RequestError("接続先の対応バージョンを確認してください。");if(status.maintenance){$("list").replaceChildren();notice("portalStatus","メンテナンス中です。先生の案内をお待ちください。");return}const d=await api("lessons");if(!Array.isArray(d.lessons))throw new RequestError("授業情報を確認できません。");displayLessons(d.lessons)}catch(e){$("list").replaceChildren();notice("portalStatus",e.message,"error");connection("接続未確認","fail")}finally{loading=false;$("reload").disabled=false}}
+function resetView(){generation++;clearInterval(clock);ready=false;busy=false;finished=false;result=null;pending=null;uncertain=null;$("report").readOnly=false;$("frame").hidden=true;$("frame").srcdoc="";$("fallback").hidden=true;$("lessonView").hidden=true;$("portal").hidden=false;$("back").hidden=true;$("timer").hidden=true;$("report").value="";$("data").textContent="受信したデータはありません。";$("submit").disabled=false;document.body.classList.remove("fullscreen")}
+function leave(){if(busy){alert("提出処理中です。応答をお待ちください。");return}if(current&&!finished&&!confirm(current.lesson.quiz_mode?"途中の解答が失われます。受験回数は消費され、再開できない場合があります。戻りますか？":"途中の入力内容は失われます。戻りますか？"))return;current=null;clear();resetView();loadPortal()}
+function finish(d){finished=true;clearInterval(clock);notice("lessonStatus","提出完了。受付番号："+d.receipt+(d.max!=null?" ／ 得点："+d.score+" / "+d.max:""),"success");$("submit").disabled=true;$("timer").textContent="提出済み";save()}
+function tick(){if(!current?.attempt||finished)return;const a=current.attempt;if(!a.deadline){$("timer").textContent="制限時間なし";return}const left=Math.max(0,Math.ceil((Date.parse(a.deadline)-Date.now()-a.offset)/1000));$("timer").textContent="残り "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(!left&&!busy){clearInterval(clock);notice("lessonStatus","制限時間が終了しました。","error");$("submit").disabled=true}}
+async function launch(){
+ const g=++generation,l=current.lesson;$("portal").hidden=true;$("lessonView").hidden=false;$("back").hidden=false;$("lessonTitle").textContent=l.title;$("studentNumber").textContent="出席番号："+current.number;notice("lessonStatus","教材を取得しています…");
+ if(l.quiz_mode){const a=await api("quiz/start",{lesson_id:l.id,config_revision:l.config_revision,token:current.attempt?.token||null},current.token);if(g!==generation)return;
+  if(!isUuid(a.token)||a.number!==current.number)throw new RequestError("受験情報が一致しません。");
+  current.attempt={...a,offset:Date.parse(a.server_now)-Date.now()};save();$("timer").hidden=false;if(a.state==="submitted"){finish(a);return}if(a.state!=="active"){notice("lessonStatus","制限時間が終了しました。","error");return}tick();clock=setInterval(tick,500);
+ }
+ const d=await api("material?lesson="+encodeURIComponent(l.id),undefined,current.token,current.attempt?.token);if(g!==generation)return;
+ if(typeof d.html!=="string"||enc.encode(d.html).length>210000||d.config_revision!==l.config_revision)throw new RequestError("教材または授業設定が変更されました。先生に確認してください。");
+ ready=true;$("frame").srcdoc=ISOLATION+d.html;$("frame").hidden=false;$("fallback").hidden=false;notice("lessonStatus","");
 }
-function report(){return ['SYNAPSE 外部接続テスト Ver.1.2.1','実行日時：'+$('started').textContent,'オリジン：'+location.origin,'接続先：'+BASE,...states.map((s,i)=>names[i]+'：'+labels[s.state]+' / '+s.detail),$('result').textContent,...($('error').hidden?[]:[$('error').textContent])].join('\n');}
-async function copy(){const text=report();try{await navigator.clipboard.writeText(text);$('copyMessage').textContent='テスト結果をコピーしました。';$('copyText').hidden=true;}catch{$('copyText').value=text;$('copyText').hidden=false;$('copyText').focus();$('copyText').select();$('copyMessage').textContent='自動コピーできないため、選択された内容を手動でコピーしてください。';}}
-$('start').addEventListener('click',run);$('reset').addEventListener('click',reset);$('copy').addEventListener('click',copy);reset();
-</script>
-</body>
-</html>
+const reply=d=>{$("frame").contentWindow?.postMessage(d,"*")};
+async function submitData(p){
+ if(!current||finished)throw new RequestError("提出済み、または授業に参加していません。");
+ if(!isUuid(p.request_id)||typeof p.report!=="string"||p.report.length>20000||!Object.hasOwn(p,"data")||enc.encode(JSON.stringify(p.data)).length>100000)throw new RequestError("提出データの形式・容量を確認してください。");
+ const l=current.lesson,request={lesson_id:l.id,request_id:p.request_id,config_revision:l.config_revision,quiz_token:current.attempt?.token||null,report:p.report,data:p.data};
+ const frozen=JSON.stringify(request);if(uncertain&&uncertain!==frozen)throw new RequestError("前回の提出結果が未確認です。同一内容・同一提出IDで再試行してください。");
+ try{const d=await api("submit",request,current.token);if(typeof d.receipt!=="string"||!d.receipt)throw new RequestError("受付番号が確認できません。");uncertain=null;finish(d);return d}
+ catch(err){if(err.status===0){try{const r=await api("receipt",{lesson_id:l.id,request_id:p.request_id},current.token);if(r.receipt){uncertain=null;finish(r);return r}}catch{}uncertain=frozen;$("report").readOnly=true;throw new RequestError("提出結果を確認できません。同じ内容・同じ提出IDで再試行してください。")}throw err}
+}
+window.addEventListener("message",async e=>{
+ if(!current||!ready||e.source!==$("frame").contentWindow||e.origin!=="null"||!e.data||typeof e.data!=="object")return;const d=e.data;
+ if(d.type==="circuit-context-request"){if(d.layout==="fullscreen")document.body.classList.add("fullscreen");reply({type:"circuit-context",preview:false,lesson:current.lesson,number:current.number,error:""});return}
+ if(d.type==="circuit-back"){leave();return}
+ if(d.type==="circuit-number")return; // identity always bound to participation, never changed by iframe
+ if(d.type==="circuit-submit"){
+  if(!isUuid(d.request_id))return;const r={type:"circuit-submit-result",request_id:d.request_id};if(busy){reply({...r,error:"送信中です。"});return}
+  if(d.number!==current.number){reply({...r,error:"参加時の出席番号と一致しません。"});return}
+  if(finished&&pending?.id===d.request_id&&pending.receipt){reply({...r,...pending.receipt});return}
+  busy=true;try{const saved=await submitData({request_id:d.request_id,report:d.report,data:d.data});pending={id:d.request_id,receipt:saved};reply({...r,receipt:saved.receipt,...(saved.max!=null?{score:saved.score,max:saved.max}:{})})}catch(err){reply({...r,error:err.message||"提出できませんでした。"});notice("lessonStatus",err.message,"error")}finally{busy=false}return
+ }
+ if(d.type==="circuit-result"&&!finished&&!uncertain){try{const j=JSON.stringify(d.data);if(!j||enc.encode(j).length>100000)throw Error();result=JSON.parse(j);$("data").textContent=JSON.stringify(result,null,2);$("submitStatus").textContent="教材の結果を受信しました。";document.body.classList.remove("fullscreen");$("fallback").hidden=false}catch{$("submitStatus").textContent="受信データが無効です。"}}
+});
+$("submit").onclick=async()=>{if(busy||finished||!current)return;const report=$("report").value;if(!report.trim()&&result===null){$("submitStatus").textContent="レポートを入力するか教材の結果を連携してください。";return}const payload=JSON.stringify({report,data:result});if(!pending||pending.body!==payload)pending={id:crypto.randomUUID(),body:payload};if(!confirm("この内容で提出しますか？"))return;busy=true;$("submit").disabled=true;try{const d=await submitData({request_id:pending.id,report,data:result});$("submitStatus").textContent="提出完了。受付番号："+d.receipt}catch(e){$("submitStatus").textContent=e.message}finally{busy=false;$("submit").disabled=finished}};
+$("back").onclick=leave;$("reload").onclick=loadPortal;
+(async()=>{if(!canRun){notice("portalStatus","このファイルはHTTPSのGitHub Pagesで公開してから利用してください。","error");$("list").replaceChildren();connection("未接続","fail");return}const saved=read();if(saved){current=saved;try{await launch();return}catch(e){current=null;clear();resetView();notice("portalStatus",e.message,"error")}}await loadPortal()})();
+</script></body></html>
