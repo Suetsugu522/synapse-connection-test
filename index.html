@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://three-phase-ac-lab.smoothstar65.chatgpt.site; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>SYNAPSE | 外部接続テスト</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--navy:#193654;--black:#121418;--line:#d6dfe8;--bg:#f3f6f9;--muted:#536475;--ok:#17653a;--fail:#a52929}
+body{margin:0;background:var(--bg);color:var(--black);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}.brand{max-width:980px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:12px}
+.brand svg{width:56px;height:auto;flex-shrink:0}.brand-name{font-size:21px;font-weight:850;letter-spacing:.14em;color:var(--navy);line-height:1.3}.subtitle{font-size:12px;color:var(--muted)}
+main{max-width:980px;margin:0 auto;padding:24px 22px 48px}h1{font-size:25px;margin:0 0 6px;color:var(--navy)}h2{font-size:17px;color:var(--navy);margin:0 0 12px}p{margin:0 0 14px}.muted{color:var(--muted);font-size:13px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}.meta{display:grid;grid-template-columns:8em 1fr;gap:6px 12px;font-size:13px;margin:0}.meta dt{color:var(--muted)}.meta dd{margin:0;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+button{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:7px;background:white;color:var(--navy);padding:10px 16px;cursor:pointer;min-height:44px}
+button.primary{background:var(--navy);color:white;border-color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,textarea:focus-visible{outline:3px solid #6389b2;outline-offset:3px}
+.step{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}.step:last-child{border-bottom:0;padding-bottom:0}.step strong{font-size:15px;color:var(--navy)}.detail{color:var(--muted);font-size:13px;grid-column:1/-1;overflow-wrap:anywhere}.state{font-size:12px;font-weight:700;border-radius:5px;padding:4px 9px;border:1px solid var(--line);white-space:nowrap;background:#f4f6f8;color:var(--muted)}.state.ok{color:var(--ok);background:#eaf6ef;border-color:#c4e1cc}.state.fail{color:var(--fail);background:#fff0ee;border-color:#efd0ca}.state.running{color:var(--navy);background:#eaf1f8}
+.notice{padding:12px;border-left:3px solid var(--navy);background:#edf3f9;border-radius:4px;margin-top:12px;font-size:13px}.error{color:var(--fail);background:#fff4f1;border-left-color:var(--fail)}#result,#error{overflow-wrap:anywhere;white-space:pre-wrap}textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:6px;font:13px/1.5 monospace;padding:9px;margin-top:10px;resize:vertical}[hidden]{display:none!important}
+@media(max-width:500px){main{padding:17px 12px 32px}.brand{padding:12px}.panel{padding:15px}.meta{grid-template-columns:1fr;gap:2px}.meta dd{margin-bottom:6px}h1{font-size:22px}.actions{display:grid;grid-template-columns:1fr 1fr}.primary{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="brand">
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 200 160"
+     role="img"
+     aria-label="SYNAPSE">
+
+  <g fill="none"
+     stroke="#121418"
+     stroke-width="7"
+     stroke-linejoin="round"
+     stroke-linecap="round">
+    <path d="M90 24 L75 14 L50 27 L48 43 L29 54 L22 77"/>
+    <path d="M25 94 L34 115 L55 122 L75 140 L90 132"/>
+    <path d="M110 24 L125 14 L150 27 L152 43 L171 54 L178 77"/>
+    <path d="M175 94 L166 115 L145 122 L125 140 L110 132"/>
+  </g>
+
+  <g fill="none"
+     stroke="#193654"
+     stroke-width="5"
+     stroke-linejoin="round">
+    <path d="M62 48 L80 60 V83 L58 99"/>
+    <path d="M138 48 L120 60 V83 L142 99"/>
+    <path d="M80 83 L90 94 V122 M120 83 L110 94 V122"/>
+  </g>
+
+  <g fill="#193654">
+    <circle cx="62" cy="48" r="5.5"/>
+    <circle cx="138" cy="48" r="5.5"/>
+    <circle cx="58" cy="99" r="5.5"/>
+    <circle cx="142" cy="99" r="5.5"/>
+    <circle cx="80" cy="83" r="5.5"/>
+    <circle cx="120" cy="83" r="5.5"/>
+    <circle cx="90" cy="122" r="5.5"/>
+    <circle cx="110" cy="122" r="5.5"/>
+  </g>
+
+</svg>
+<div><div class="brand-name">SYNAPSE</div><div class="subtitle">デジタル学習プラットフォーム</div></div></div></header>
+<main>
+<h1>外部フロントエンド接続テスト</h1>
+<p class="muted">GitHub Pages から SYNAPSE への通信と、専用領域への固定ダミーデータ保存を確認します。生徒情報は送信しません。</p>
+<section class="panel" aria-labelledby="config-title">
+<h2 id="config-title">接続先</h2>
+<dl class="meta"><dt>現在のオリジン</dt><dd id="origin">確認中</dd><dt>接続先</dt><dd id="destination">https://three-phase-ac-lab.smoothstar65.chatgpt.site</dd><dt>テストデータ</dt><dd>synapse-connection-test / 12345（固定）</dd><dt>実行日時</dt><dd id="started">未実行</dd></dl>
+<div id="originWarning" class="notice error" hidden>HTTPS の GitHub Pages で開いてください。ファイルを直接開いた状態では接続テストは実行できません。</div>
+<div class="actions"><button id="start" class="primary" type="button">接続テスト開始</button><button id="copy" type="button">結果をコピー</button><button id="reset" type="button">結果を初期化</button></div>
+</section>
+<section class="panel" aria-labelledby="status-title">
+<h2 id="status-title">テスト結果</h2>
+<div id="steps" aria-live="polite">
+<div class="step"><strong>サーバー接続</strong><span id="s0" class="state">未実行</span><span id="d0" class="detail">ネットワーク応答の受信を確認します。</span></div>
+<div class="step"><strong>API応答</strong><span id="s1" class="state">未実行</span><span id="d1" class="detail">SYNAPSEの接続テスト用応答を検証します。</span></div>
+<div class="step"><strong>ダミーデータ送信</strong><span id="s2" class="state">未実行</span><span id="d2" class="detail">専用トークンを取得して固定データを送信します。</span></div>
+<div class="step"><strong>データベース保存</strong><span id="s3" class="state">未実行</span><span id="d3" class="detail">保存の受付番号と時刻を確認します。</span></div>
+<div class="step"><strong>保存結果の確認</strong><span id="s4" class="state">未実行</span><span id="d4" class="detail">サーバーから保存済み固定データを照合します。</span></div>
+</div>
+<div class="notice" id="result" role="status">開始ボタンを押してください。</div>
+<div class="notice error" id="error" role="alert" hidden></div>
+<textarea id="copyText" aria-label="コピー用テスト結果" readonly hidden></textarea><p class="muted" id="copyMessage" role="status"></p>
+</section>
+<p class="muted">学校の通信制限により接続できない場合は、管理者に確認してください。通信の回避・迂回は行いません。初期化は画面だけをリセットします。</p>
+</main>
+<script>
+'use strict';
+const BASE='https://three-phase-ac-lab.smoothstar65.chatgpt.site',ROOT=BASE+'/api/external-test/';
+const KIND='synapse-connection-test',VALUE=12345;
+const $=id=>document.getElementById(id),names=['サーバー接続','API応答','ダミーデータ送信','データベース保存','保存結果の確認'];
+const defaults=names.map((_,i)=>$('d'+i).textContent);
+const labels={idle:'未実行',running:'実行中',ok:'成功',fail:'失敗'};
+const allowed=location.protocol==='https:'&&/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?\.github\.io$/.test(location.hostname)&&!location.port;
+let states=[],controller=null,generation=0;
+$('origin').textContent=location.origin;$('originWarning').hidden=allowed;
+function set(i,state,detail){states[i]={state,detail};$('s'+i).className='state '+(state==='idle'?'':state);$('s'+i).textContent=labels[state];$('d'+i).textContent=detail;}
+function reset(){generation++;controller?.abort();controller=null;names.forEach((_,i)=>set(i,'idle',defaults[i]));$('started').textContent='未実行';$('result').textContent='開始ボタンを押してください。';$('error').textContent='';$('error').hidden=true;$('copyText').hidden=true;$('copyText').value='';$('copyMessage').textContent='';$('start').disabled=!allowed;}
+function ensure(g){if(g!==generation)throw new Error('cancelled');}
+const isUuid=v=>typeof v==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(v);
+const isTime=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+function httpReason(status){return ({400:'要求形式が不正です。',403:'外部接続が無効、またはオリジンが未許可です。',404:'APIまたは確認対象がありません。',405:'HTTPメソッドが不正です。',409:'テスト用トークンが期限切れ、使用済み、または無効です。',413:'送信サイズ上限を超えました。',415:'JSON形式が必要です。',429:'接続回数または保存件数の上限に達しました。時間をおいてください。',500:'サーバー処理が失敗しました。',503:'サービスを利用できません。'})[status]||'正常なテスト応答を受信できませんでした。';}
+async function call(route,data,g,onResponse){
+ ensure(g);const parent=controller.signal,sub=new AbortController();
+ const abort=()=>sub.abort();parent.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,12000);
+ try{
+  const opt={method:data===undefined?'GET':'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',signal:sub.signal};
+  if(data!==undefined){opt.headers={'Content-Type':'application/json'};opt.body=JSON.stringify(data);}
+  const r=await fetch(ROOT+route,opt);ensure(g);if(onResponse)onResponse(r);
+  if(!r.ok)throw new Error('HTTP '+r.status+'：'+httpReason(r.status));
+  const expected=route==='start'||route==='save'?201:200;
+  if(r.status!==expected||!(r.headers.get('Content-Type')||'').toLowerCase().includes('application/json'))throw new Error('想定したJSON応答ではありません。');
+  const result=await r.json();ensure(g);
+  if(!result||typeof result!=='object'||result.ok!==true)throw new Error('API応答の形式が正しくありません。');
+  return result;
+ }catch(e){
+  ensure(g);
+  if(e.name==='AbortError')throw new Error('12秒以内に応答がありませんでした。通信状況を確認してください。');
+  if(e instanceof TypeError)throw new Error('ブラウザが応答を取得できませんでした。Webフィルタリング、CORS未許可、ネットワーク障害などが考えられます（この画面だけでは原因を断定できません）。');
+  if(e.name==='SyntaxError')throw new Error('JSONの解析に失敗しました。');
+  throw e;
+ }finally{clearTimeout(timer);parent.removeEventListener('abort',abort);}
+}
+async function run(){
+ if(!allowed||controller)return;
+ reset();const g=generation;controller=new AbortController();$('start').disabled=true;$('started').textContent=new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST';$('result').textContent='テスト実行中…';let step=0;
+ try{
+  set(0,'running','SYNAPSEに接続しています。');
+  const ping=await call('ping',undefined,g,r=>{set(0,'ok','HTTP応答を受信しました（'+r.status+'）。');step=1;set(1,'running','応答内容を検証しています。');});
+  if(ping.service!=='SYNAPSE'||ping.protocol!=='external-test-v1'||!isTime(ping.server_time))throw new Error('SYNAPSE接続テストの応答と一致しません。');
+  set(1,'ok','SYNAPSE / external-test-v1 の応答を確認。');
+  step=2;set(2,'running','テスト用トークン取得・データ送信中。');
+  const session=await call('start',{kind:KIND},g);
+  if(!isUuid(session.token)||!isTime(session.expires_at))throw new Error('テスト用トークンの応答を検証できません。');
+  const saved=await call('save',{token:session.token,kind:KIND,value:VALUE},g);
+  set(2,'ok','固定ダミーデータの送信を受け付けました。');
+  step=3;set(3,'running','保存受付を確認しています。');
+  if(!isUuid(saved.receipt)||!isTime(saved.saved_at)||!isTime(saved.expires_at))throw new Error('保存受付の応答を検証できません。');
+  set(3,'ok','保存受付：'+saved.receipt+'（'+saved.saved_at+'）');
+  step=4;set(4,'running','専用データベースの保存結果を照合しています。');
+  const verified=await call('verify',{token:session.token,receipt:saved.receipt},g);
+  if(verified.verified!==true||verified.receipt!==saved.receipt||verified.kind!==KIND||verified.value!==VALUE||verified.saved_at!==saved.saved_at||!isTime(verified.expires_at))throw new Error('保存済みデータが送信内容と一致しません。');
+  set(4,'ok','保存内容が一致しました。');$('result').textContent='すべての接続テストに成功しました。';
+ }catch(e){if(g!==generation)return;set(step,'fail','この段階で停止しました。');$('result').textContent='テストは完了していません。';$('error').textContent=e.message+'\n未実行の項目は確認できていません。';$('error').hidden=false;}
+ finally{if(g===generation){controller=null;$('start').disabled=false;}}
+}
+function report(){return ['SYNAPSE 外部接続テスト Ver.1.2.1','実行日時：'+$('started').textContent,'オリジン：'+location.origin,'接続先：'+BASE,...states.map((s,i)=>names[i]+'：'+labels[s.state]+' / '+s.detail),$('result').textContent,...($('error').hidden?[]:[$('error').textContent])].join('\n');}
+async function copy(){const text=report();try{await navigator.clipboard.writeText(text);$('copyMessage').textContent='テスト結果をコピーしました。';$('copyText').hidden=true;}catch{$('copyText').value=text;$('copyText').hidden=false;$('copyText').focus();$('copyText').select();$('copyMessage').textContent='自動コピーできないため、選択された内容を手動でコピーしてください。';}}
+$('start').addEventListener('click',run);$('reset').addEventListener('click',reset);$('copy').addEventListener('click',copy);reset();
+</script>
+</body>
+</html>
